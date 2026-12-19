@@ -1538,6 +1538,7 @@
           <div id="startBestScore" class="memory-best">🏆 이번 세션 최고 점수: 0</div>
 
           <button id="startBtn" class="primary-btn" type="button">🚀 Dr. Jason으로 출격 시작</button>
+          <button id="startContinueBtn" class="secondary-btn" type="button" style="display:none">▶ 이어하기</button>
         </div>
       </div>
 
@@ -1658,6 +1659,7 @@
       const gameOverOverlay = document.getElementById("gameOverOverlay");
       const victoryOverlay = document.getElementById("victoryOverlay");
       const startBtn = document.getElementById("startBtn");
+      const startContinueBtn = document.getElementById("startContinueBtn");
       const continueStageBtn = document.getElementById("continueStageBtn");
       const restartBtn = document.getElementById("restartBtn");
       const difficultyBar = document.getElementById("difficultyBar");
@@ -2976,6 +2978,13 @@
         const cfg = getHeroConfig();
         const modeTag = difficultyMode === "easy" ? " [쉬움]" : " [보통]";
         startBtn.textContent = `🚀 ${cfg.name}으로 출격 시작${modeTag}`;
+        try {
+          if (startContinueBtn) {
+            const show = lastReachedStage > 1 || lastReachedLoop > 1;
+            startContinueBtn.style.display = show ? "" : "none";
+            if (show) startContinueBtn.textContent = `▶ ${cfg.name}으로 STAGE ${lastReachedStage}부터 이어하기${modeTag}`;
+          }
+        } catch (e) {}
       }
 
       function selectDifficulty(mode, playSound = true) {
@@ -4009,6 +4018,7 @@
       if (pauseChangeCharBtn) pauseChangeCharBtn.addEventListener("click", returnToCharacterSelect);
       startBtn.addEventListener("click", startGame);
       if (continueStageBtn) continueStageBtn.addEventListener("click", continueFromStage);
+      if (startContinueBtn) startContinueBtn.addEventListener("click", continueFromStage);
       restartBtn.addEventListener("click", startGame);
       continueLoopBtn.addEventListener("click", startNextLoop);
       victoryRestartBtn.addEventListener("click", startGame);
